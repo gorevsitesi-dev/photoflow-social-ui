@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PhotoFlow - Home</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      body {
+        background: #fafafa;
+        color: #262626;
+      }
+
+      .navbar {
+        width: 100%;
+        height: 60px;
+        background: #fff;
+        border-bottom: 1px solid #dbdbdb;
+        display: flex;
+        justify-content: center;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+
+      .nav-inner {
+        width: 100%;
+        max-width: 975px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 16px;
+      }
+
+      .logo {
+        font-size: 26px;
+        font-weight: bold;
+        letter-spacing: -1px;
+      }
+
+      .search-box {
+        width: 260px;
+        height: 36px;
+        border: none;
+        border-radius: 8px;
+        background: #efefef;
+        padding: 0 14px;
+        font-size: 14px;
+        outline: none;
+      }
+
+      .nav-icons {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 23px;
+        cursor: pointer;
+      }
+
+      .profile-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #ddd, #aaa);
+      }
+
+      .container {
+        max-width: 975px;
+        margin: 28px auto;
+        display: grid;
+        grid-template-columns: minmax(0, 614px) 320px;
+        gap: 32px;
+        padding: 0 16px;
+      }
+
+      .stories {
+        background: #fff;
+        border: 1px solid #dbdbdb;
+        border-radius: 10px;
+        padding: 16px;
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        margin-bottom: 24px;
+      }
+
+      .story {
+        min-width: 66px;
+        text-align: center;
+        font-size: 12px;
+        color: #262626;
+      }
+
+      .story-ring {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        padding: 3px;
+        background: linear-gradient(45deg, #feda75, #d62976, #962fbf, #4f5bd5);
+        margin-bottom: 6px;
+      }
+
+      .story-avatar {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: #fff;
+        border: 2px solid #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #999;
+        font-size: 20px;
+      }
+
+      .post {
+        background: #fff;
+        border: 1px solid #dbdbdb;
+        border-radius: 10px;
+        margin-bottom: 24px;
+        overflow: hidden;
+      }
+
+      .post-header {
+        height: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 14px;
+      }
+
+      .post-user {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: bold;
+      }
+
+      .avatar-small {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #e0e0e0, #bdbdbd);
+      }
+
+      .more {
+        font-size: 22px;
+        cursor: pointer;
+      }
+
+      .post-image {
+        width: 100%;
+        height: 560px;
+        background: linear-gradient(135deg, #dbeafe, #fce7f3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #777;
+        font-size: 22px;
+        font-weight: bold;
+      }
+
+      .post-actions {
+        padding: 12px 14px 6px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 24px;
+      }
+
+      .left-actions {
+        display: flex;
+        gap: 16px;
+      }
+
+      .post-likes,
+      .post-caption,
+      .post-comments,
+      .post-time {
+        padding: 0 14px;
+        font-size: 14px;
+      }
+
+      .post-likes {
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+
+      .post-caption {
+        line-height: 1.4;
+        margin-bottom: 8px;
+      }
+
+      .post-comments {
+        color: #8e8e8e;
+        margin-bottom: 8px;
+      }
+
+      .post-time {
+        color: #8e8e8e;
+        font-size: 10px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+
+      .comment-box {
+        border-top: 1px solid #efefef;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        padding: 0 14px;
+        gap: 12px;
+      }
+
+      .comment-box input {
+        flex: 1;
+        border: none;
+        outline: none;
+        font-size: 14px;
+      }
+
+      .comment-box button {
+        border: none;
+        background: none;
+        color: #0095f6;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 88px;
+        height: fit-content;
+      }
+
+      .profile-summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+      }
+
+      .profile-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .avatar-large {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #ddd, #999);
+      }
+
+      .username {
+        font-weight: bold;
+        font-size: 14px;
+      }
+
+      .name {
+        color: #8e8e8e;
+        font-size: 14px;
+        margin-top: 3px;
+      }
+
+      .switch {
+        color: #0095f6;
+        font-size: 12px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .suggestion-header {
+        display: flex;
+        justify-content: space-between;
+        color: #8e8e8e;
+        font-size: 14px;
+        font-weight: bold;
+        margin-bottom: 16px;
+      }
+
+      .see-all {
+        color: #262626;
+        font-size: 12px;
+        cursor: pointer;
+      }
+
+      .suggestion {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+
+      .suggestion-user {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .suggestion-text {
+        font-size: 12px;
+        color: #8e8e8e;
+        margin-top: 2px;
+      }
+
+      .follow {
+        color: #0095f6;
+        font-size: 12px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .footer-links {
+        color: #c7c7c7;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-top: 28px;
+      }
+
+      @media (max-width: 900px) {
+        .container {
+          grid-template-columns: 1fr;
+          max-width: 614px;
+        }
+
+        .sidebar {
+          display: none;
+        }
+      }
+
+      @media (max-width: 650px) {
+        .search-box {
+          display: none;
+        }
+
+        .nav-icons {
+          gap: 12px;
+          font-size: 20px;
+        }
+
+        .container {
+          margin-top: 0;
+          padding: 0;
+        }
+
+        .stories,
+        .post {
+          border-left: none;
+          border-right: none;
+          border-radius: 0;
+        }
+
+        .post-image {
+          height: 420px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="navbar">
+      <div class="nav-inner">
+        <div class="logo">PhotoFlow</div>
+
+        <input class="search-box" type="text" placeholder="Ara" />
+
+        <div class="nav-icons">
+          <span>⌂</span>
+          <span>✉</span>
+          <span>＋</span>
+          <span>♡</span>
+          <div class="profile-icon"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="feed">
+        <div class="stories">
+          <div class="story">
+            <div class="story-ring">
+              <div class="story-avatar">A</div>
+            </div>
+            <p>aylin</p>
+          </div>
+
+          <div class="story">
+            <div class="story-ring">
+              <div class="story-avatar">M</div>
+            </div>
+            <p>mert</p>
+          </div>
+
+          <div class="story">
+            <div class="story-ring">
+              <div class="story-avatar">D</div>
+            </div>
+            <p>deniz</p>
+          </div>
+
+          <div class="story">
+            <div class="story-ring">
+              <div class="story-avatar">Z</div>
+            </div>
+            <p>zeynep</p>
+          </div>
+
+          <div class="story">
+            <div class="story-ring">
+              <div class="story-avatar">E</div>
+            </div>
+            <p>emre</p>
+          </div>
+
+          <div class="story">
+            <div class="story-ring">
+              <div class="story-avatar">S</div>
+            </div>
+            <p>selin</p>
+          </div>
+        </div>
+
+        <article class="post">
+          <div class="post-header">
+            <div class="post-user">
+              <div class="avatar-small"></div>
+              <span>gezgin_notlari</span>
+            </div>
+            <div class="more">•••</div>
+          </div>
+
+          <div class="post-image">Görsel Alanı</div>
+
+          <div class="post-actions">
+            <div class="left-actions">
+              <span>♡</span>
+              <span>💬</span>
+              <span>↗</span>
+            </div>
+            <span>▱</span>
+          </div>
+
+          <div class="post-likes">1.284 beğeni</div>
+
+          <div class="post-caption">
+            <strong>gezgin_notlari</strong>
+            Bugün yeni bir şehir keşfediyorum. Minimal sosyal medya arayüzü demo
+            gönderisi.
+          </div>
+
+          <div class="post-comments">42 yorumun tümünü gör</div>
+          <div class="post-time">2 saat önce</div>
+
+          <div class="comment-box">
+            <span>☺</span>
+            <input type="text" placeholder="Yorum ekle..." />
+            <button>Paylaş</button>
+          </div>
+        </article>
+
+        <article class="post">
+          <div class="post-header">
+            <div class="post-user">
+              <div class="avatar-small"></div>
+              <span>tasarim_gunlugu</span>
+            </div>
+            <div class="more">•••</div>
+          </div>
+
+          <div
+            class="post-image"
+            style="background: linear-gradient(135deg, #dcfce7, #e0e7ff)"
+          >
+            Demo İçerik
+          </div>
+
+          <div class="post-actions">
+            <div class="left-actions">
+              <span>♡</span>
+              <span>💬</span>
+              <span>↗</span>
+            </div>
+            <span>▱</span>
+          </div>
+
+          <div class="post-likes">856 beğeni</div>
+
+          <div class="post-caption">
+            <strong>tasarim_gunlugu</strong>
+            HTML ve CSS ile responsive feed tasarımı.
+          </div>
+
+          <div class="post-comments">18 yorumun tümünü gör</div>
+          <div class="post-time">5 saat önce</div>
+
+          <div class="comment-box">
+            <span>☺</span>
+            <input type="text" placeholder="Yorum ekle..." />
+            <button>Paylaş</button>
+          </div>
+        </article>
+      </section>
+
+      <aside class="sidebar">
+        <div class="profile-summary">
+          <div class="profile-left">
+            <div class="avatar-large"></div>
+            <div>
+              <div class="username">senin_hesabin</div>
+              <div class="name">Demo Kullanıcı</div>
+            </div>
+          </div>
+          <div class="switch">Geç</div>
+        </div>
+
+        <div class="suggestion-header">
+          <span>Senin için önerilenler</span>
+          <span class="see-all">Tümünü gör</span>
+        </div>
+
+        <div class="suggestion">
+          <div class="suggestion-user">
+            <div class="avatar-small"></div>
+            <div>
+              <div class="username">fotografci_1</div>
+              <div class="suggestion-text">Yeni katıldı</div>
+            </div>
+          </div>
+          <div class="follow">Takip Et</div>
+        </div>
+
+        <div class="suggestion">
+          <div class="suggestion-user">
+            <div class="avatar-small"></div>
+            <div>
+              <div class="username">minimal_ui</div>
+              <div class="suggestion-text">Popüler hesap</div>
+            </div>
+          </div>
+          <div class="follow">Takip Et</div>
+        </div>
+
+        <div class="suggestion">
+          <div class="suggestion-user">
+            <div class="avatar-small"></div>
+            <div>
+              <div class="username">kod_atolyesi</div>
+              <div class="suggestion-text">Takip ediliyor</div>
+            </div>
+          </div>
+          <div class="follow">Takip Et</div>
+        </div>
+
+        <div class="footer-links">
+          Hakkında · Yardım · Gizlilik · Koşullar · Konumlar · Dil<br />
+          © 2026 PhotoFlow Demo
+        </div>
+      </aside>
+    </main>
+  </body>
+</html>
